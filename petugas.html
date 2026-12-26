@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="description" content="Halaman petugas.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#15110f">
+<title>Petugas</title>
+<link rel="stylesheet" href="gkj.css">
+</head>
+<body class="gelap">
+
+<div class="halaman" id="utama">
+
+  <header class="kepala">
+    <p class="kecil" id="petugas-kecil">Petugas pintu</p>
+    <h1 class="judul-acara" id="petugas-judul">Check-in tamu</h1>
+  </header>
+
+  <!-- Masuk dengan PIN -->
+  <section id="v-masuk" hidden>
+    <form id="form-masuk" novalidate autocomplete="off">
+      <div class="kartu">
+        <label class="label-kecil" for="pin">PIN petugas</label>
+        <input type="password" id="pin" name="pin" minlength="8" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" class="kolom" required>
+        <p class="teks-kecil">PIN minimal 8 karakter. Jangan berikan PIN kepada tamu.</p>
+        <label class="label-kecil" for="perangkat">Nama jalur atau HP ini</label>
+        <input type="text" id="perangkat" name="perangkat" maxlength="30" autocomplete="off" placeholder="Contoh: Jalur 1" class="kolom" required>
+        <p class="teks-kecil">Contoh: Jalur 1, Jalur 2, Meja bantuan.</p>
+      </div>
+      <p class="banner" id="masuk-galat" role="alert" hidden></p>
+      <button type="submit" class="tombol tombol-utama" id="masuk-kirim">Masuk</button>
+    </form>
+  </section>
+
+  <!-- Cari dan check-in -->
+  <section id="v-cari" hidden>
+    <div class="petugas-atas">
+      <p class="teks-kecil" id="cari-jalur">Jalur</p>
+      <button type="button" class="tombol tombol-halus tombol-kecil" id="keluar">Keluar</button>
+    </div>
+    <form id="form-cari" role="search" novalidate>
+      <label class="label-kecil" for="teks-cari">Cari nama atau nomor HP</label>
+      <div class="baris-cari">
+        <input type="search" id="teks-cari" name="teks" autocomplete="off" autocapitalize="words" spellcheck="false" class="kolom" placeholder="Ketik minimal 3 huruf">
+        <button type="submit" class="tombol tombol-utama tombol-cari" id="tombol-cari">Cari</button>
+      </div>
+    </form>
+    <p class="banner" id="cari-galat" role="alert" hidden></p>
+    <p class="teks-kecil" id="cari-info" hidden></p>
+    <ul class="daftar-cari" id="hasil-cari"></ul>
+  </section>
+
+  <!-- Satu tamu: nama, kursi, CHECK-IN -->
+  <section id="v-tamu" hidden>
+    <button type="button" class="tombol tombol-halus tombol-kecil" id="kembali-cari">Kembali ke pencarian</button>
+    <div class="kartu">
+      <p class="label-kecil">Nama</p>
+      <p class="nama-besar" id="tamu-nama"></p>
+      <p class="label-kecil">Kursi</p>
+      <p class="kursi-besar" id="tamu-kursi"></p>
+      <p class="teks" id="tamu-info"></p>
+      <p class="teks-kecil" id="tamu-hp"></p>
+      <div id="tamu-status"></div>
+    </div>
+    <button type="button" class="tombol tombol-utama tombol-checkin" id="tombol-checkin">CHECK-IN</button>
+    <div id="tamu-hasil" aria-live="assertive"></div>
+  </section>
+
+</div>
+
+<script src="pengaturan.js"></script>
+<script src="gkj.js"></script>
+<script src="petugas.js"></script>
+</body>
+</html>

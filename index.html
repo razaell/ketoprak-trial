@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="description" content="Halaman undangan pribadi.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f3f3f1">
+<title>Undangan</title>
+<link rel="stylesheet" href="gkj.css">
+</head>
+<body>
+
+<div class="halaman" id="utama">
+
+  <header class="kepala">
+    <svg class="motif" viewBox="0 0 160 64" aria-hidden="true" focusable="false">
+      <path d="M14 60 V26 Q14 6 80 6 Q146 6 146 26 V60" fill="none" stroke="#8c1d2b" stroke-width="3" stroke-linecap="round"/>
+      <path d="M30 60 V30 Q30 20 80 20 Q130 20 130 30 V60" fill="none" stroke="#8c1d2b" stroke-width="1.5" opacity="0.5"/>
+      <path d="M56 60 Q80 46 104 60" fill="none" stroke="#8c1d2b" stroke-width="1.5" opacity="0.5"/>
+      <circle cx="56" cy="54" r="2.2" fill="#8c1d2b"/><circle cx="80" cy="52" r="2.2" fill="#8c1d2b"/><circle cx="104" cy="54" r="2.2" fill="#8c1d2b"/>
+    </svg>
+    <p class="kecil">Undangan pribadi</p>
+    <h1 class="judul-acara" id="judul-acara">Undangan</h1>
+  </header>
+
+  <p class="banner" id="kabar" role="alert" hidden></p>
+
+  <!-- Muat -->
+  <section id="v-muat" class="muat" role="status" aria-live="polite">
+    <p class="teks" id="muat-teks">Memuat undangan Anda...</p>
+    <div class="muat-garis" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- Pesan penuh: tautan salah, daftar tunggu, gangguan -->
+  <section id="v-pesan" hidden aria-live="polite">
+    <div class="kartu">
+      <h2 class="judul" id="pesan-judul">Tautan tidak dikenali</h2>
+      <p class="teks" id="pesan-teks"></p>
+      <button type="button" class="tombol" id="pesan-ulang" hidden>Coba lagi</button>
+    </div>
+  </section>
+
+  <!-- Siapa yang hadir: acara dulu, lalu batas -->
+  <section id="v-siapa" hidden>
+    <h2 class="judul" id="siapa-sapaan">Yth. Bapak/Ibu</h2>
+    <div class="kartu kartu-acara">
+      <p class="nilai-besar" id="siapa-acara"></p>
+      <p class="teks" id="siapa-tempat"></p>
+    </div>
+    <p class="teks-kecil" id="siapa-batas"></p>
+    <p class="teks" id="siapa-tunggal" hidden></p>
+    <form id="form-siapa" novalidate>
+      <fieldset class="kartu kartu-isian" id="siapa-kotak">
+        <legend class="judul judul-legenda">Siapa yang akan hadir?</legend>
+        <p class="teks-kecil">Centang nama yang akan hadir. Yang tidak hadir bisa dibiarkan tidak tercentang.</p>
+        <div id="siapa-pilihan"></div>
+        <p class="banner" id="siapa-galat" role="alert" hidden></p>
+      </fieldset>
+      <button type="submit" class="tombol tombol-utama" id="siapa-lanjut">Lanjut pilih kursi</button>
+    </form>
+    <button type="button" class="tombol tombol-halus" id="siapa-tidak">Tidak bisa hadir</button>
+  </section>
+
+  <!-- Konfirmasi tidak hadir -->
+  <section id="v-tidak-konfirm" hidden>
+    <div class="kartu">
+      <h2 class="judul">Batalkan kehadiran?</h2>
+      <p class="teks" id="tidak-teks"></p>
+      <p class="teks-kecil">Anda masih bisa mendaftar lagi sampai batas perubahan.</p>
+    </div>
+    <p class="teks-kecil" id="tidak-proses" role="status" hidden></p>
+    <button type="button" class="tombol tombol-utama" id="tidak-ya">Ya, saya tidak bisa hadir</button>
+    <button type="button" class="tombol tombol-halus" id="tidak-batal">Kembali</button>
+  </section>
+
+  <!-- Tinjau -->
+  <section id="v-tinjau" hidden>
+    <h2 class="judul">Tinjau pilihan Anda</h2>
+    <div class="kartu" id="tinjau-daftar"></div>
+    <div class="kartu">
+      <p class="teks" id="tinjau-persetujuan"></p>
+    </div>
+    <p class="banner" id="tinjau-galat" role="alert" hidden></p>
+    <div id="tinjau-proses" hidden aria-live="polite">
+      <div class="muat-garis"><span></span></div>
+      <p class="teks-kecil" id="tinjau-proses-teks">Mengirim pilihan Anda. Mohon tunggu, ini bisa sampai 15 detik.</p>
+    </div>
+    <button type="button" class="tombol tombol-utama" id="tinjau-kirim">Konfirmasi kehadiran</button>
+    <button type="button" class="tombol tombol-halus" id="tinjau-ubah">Ubah pilihan kursi</button>
+  </section>
+
+  <!-- Tiket (banyak orang) -->
+  <section id="v-tiket" hidden>
+    <div class="banner banner-ok" id="tiket-sapaan" role="status" hidden></div>
+    <div id="tiket-daftar"></div>
+    <div class="kartu kartu-tutup" id="tiket-tutup" hidden></div>
+    <div id="tiket-aksi"></div>
+  </section>
+
+  <!-- Tunggu: VVIP -->
+  <section id="v-tunggu" hidden>
+    <div id="tunggu-isi"></div>
+  </section>
+
+  <!-- Satu tiket: tautan #t= (tamu, atau tampilan petugas bila ada sesi) -->
+  <section id="v-satu" hidden>
+    <div id="satu-banner"></div>
+    <div id="petugas-blok" hidden></div>
+    <div id="satu-tiket"></div>
+    <p class="teks-kecil" id="satu-catatan"></p>
+  </section>
+
+</div>
+
+<!-- Layar peta penuh -->
+<div class="layar-peta" id="v-peta" hidden>
+  <div class="peta-atas">
+    <h2 class="sr-saja">Pilih kursi</h2>
+    <div class="peta-lantai" role="toolbar" aria-label="Peta">
+      <button type="button" class="tombol tombol-halus tombol-kecil" id="peta-kembali">Kembali</button>
+      <button type="button" class="tombol tombol-halus tombol-kecil" id="peta-bawah">Bawah</button>
+      <button type="button" class="tombol tombol-halus tombol-kecil" id="peta-atas">Atas</button>
+      <button type="button" class="tombol tombol-halus tombol-kecil" id="peta-daftar-buka" aria-expanded="false" aria-controls="peta-daftar">Daftar</button>
+    </div>
+  </div>
+  <div class="peta-wadah" id="peta-wadah">
+    <p class="petunjuk-peta" id="peta-petunjuk" hidden></p>
+    <button type="button" class="zoom-keluar" id="peta-zoom-keluar" hidden>Lihat seluruh denah</button>
+  </div>
+  <div id="peta-daftar" class="daftar-wadah" hidden></div>
+  <details class="legenda-lipat">
+    <summary>Keterangan kursi</summary>
+    <ul class="legenda" aria-label="Keterangan">
+      <li><span class="sw sw-bisa"></span>Tersedia</li>
+      <li><span class="sw sw-pilih"><span id="ikon-pilih"></span></span>Dipilih</li>
+      <li><span class="sw sw-terisi"><span id="ikon-terisi"></span></span>Sudah terisi</li>
+      <li><span class="sw sw-blok"></span>Ditutup</li>
+      <li><span class="sw sw-lain"></span>Zona lain</li>
+    </ul>
+  </details>
+  <div class="bilah-bawah">
+    <p class="bilah-catatan" id="bilah-catatan" role="status" hidden></p>
+    <div class="bilah-baris">
+      <ul class="bilah-orang" id="bilah-orang"></ul>
+      <button type="button" class="tombol tombol-halus tombol-kecil" id="bilah-tukar" hidden>Tukar</button>
+      <button type="button" class="tombol tombol-halus tombol-kecil" id="bilah-terpisah" hidden>Pilih terpisah</button>
+    </div>
+    <button type="button" class="tombol tombol-utama bilah-tombol" id="bilah-lanjut" disabled>Pilih kursi dulu</button>
+  </div>
+</div>
+
+<script src="pengaturan.js"></script>
+<script src="qr.js"></script>
+<script src="gkj.js"></script>
+<script src="tamu.js"></script>
+</body>
+</html>

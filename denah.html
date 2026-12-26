@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="description" content="Denah kursi untuk panitia.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f4ef">
+<title>Denah</title>
+<link rel="stylesheet" href="gkj.css">
+</head>
+<body>
+
+<div class="halaman halaman-lebar" id="utama">
+
+  <header class="kepala">
+    <p class="kecil">Denah untuk panitia, hanya lihat</p>
+    <h1 class="judul-acara" id="denah-judul">Denah kursi</h1>
+    <p class="teks-kecil" id="denah-jam" role="status" aria-live="polite"></p>
+  </header>
+
+  <section id="v-muat-denah" class="muat" role="status">
+    <p class="teks" id="denah-muat">Memuat denah...</p>
+    <div class="muat-garis" aria-hidden="true"><span></span></div>
+  </section>
+
+  <p class="banner" id="denah-galat" role="alert" hidden></p>
+
+  <div id="denah-isi" hidden>
+    <div class="denah-layout">
+      <div class="denah-kanvas">
+        <div class="peta-wadah" id="denah-wadah"></div>
+        <ul class="legenda" aria-label="Keterangan">
+          <li><span class="sw sw-kosong"></span>Kosong</li>
+          <li><span class="sw sw-terisi"><span id="ikon-terisi-denah"></span></span>Terisi</li>
+          <li><span class="sw sw-blok"></span>Diblokir</li>
+        </ul>
+      </div>
+      <aside class="denah-samping" aria-label="Ringkasan per zona">
+        <div class="kartu">
+          <p class="label-kecil">Ringkasan per zona</p>
+          <table class="tabel-zona" id="tabel-zona">
+            <thead>
+              <tr><th scope="col">Zona</th><th scope="col">Total</th><th scope="col">Terisi</th><th scope="col">Diblokir</th><th scope="col">Kosong</th></tr>
+            </thead>
+            <tbody id="tabel-zona-isi"></tbody>
+          </table>
+          <p class="teks-kecil">Angka diperbarui setiap 20 detik saat halaman ini terlihat. Nama dan kode tamu tidak ditampilkan di sini.</p>
+        </div>
+        <button type="button" class="tombol tombol-halus" id="denah-segar">Perbarui sekarang</button>
+      </aside>
+    </div>
+  </div>
+
+</div>
+
+<script src="pengaturan.js"></script>
+<script src="gkj.js"></script>
+<script src="denah.js"></script>
+</body>
+</html>
